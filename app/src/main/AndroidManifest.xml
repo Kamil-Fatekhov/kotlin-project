@@ -5,6 +5,10 @@
         android:icon="@drawable/ic_playlist_maker"
         android:supportsRtl="true"
         android:theme="@style/Theme.PlaylistMaker">
+        <activity android:name=".SearchActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".PlaylistsActivity" android:exported="false" />
+        <activity android:name=".FavoritesActivity" android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">

@@ -1,12 +1,13 @@
 package com.kamil.playlistmaker
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.kamil.playlistmaker.ui.MainScreen
+import com.kamil.playlistmaker.ui.MainSection
 import com.kamil.playlistmaker.ui.PlaylistMakerTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,11 +20,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             PlaylistMakerTheme {
                 MainScreen { section ->
-                    Toast.makeText(
-                        this,
-                        getString(R.string.button_pressed, getString(section.titleRes)),
-                        Toast.LENGTH_SHORT,
-                    ).show()
+                    val destination = when (section) {
+                        MainSection.SEARCH -> SearchActivity::class.java
+                        MainSection.PLAYLISTS -> PlaylistsActivity::class.java
+                        MainSection.FAVORITES -> FavoritesActivity::class.java
+                        MainSection.SETTINGS -> SettingsActivity::class.java
+                    }
+                    startActivity(Intent(this, destination))
                 }
             }
         }
