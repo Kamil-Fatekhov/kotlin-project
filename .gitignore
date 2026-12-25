@@ -1,0 +1,21 @@
+# Gradle and build outputs
+.gradle/
+**/build/
+local.properties
+
+# IDE files
+.idea/
+*.iml
+
+# Android artifacts
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets and local files
+*.jks
+*.keystore
+*.log
+.DS_Store
